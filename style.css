@@ -146,7 +146,9 @@ h2 {
     background: #161b22;
     border: 1px solid #30363d;
     border-radius: 12px;
-    min-height: 310px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
     transition: transform 0.2s, border-color 0.2s;}
 
 .project-card:hover {
@@ -178,12 +180,13 @@ h2 {
 .project-link {
     display: inline-block;
     color: #58a6ff;
-    margin-top: 0;}
+    margin-top: auto;}
 
 .project-links {
     display: flex;
     gap: 30px;
-    flex-wrap: wrap;}
+    flex-wrap: wrap;
+    margin-top: auto;}
 
 .project-links .project-link {
     margin-top: 0;}
