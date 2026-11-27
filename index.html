@@ -103,7 +103,7 @@
                         <p class="project-type">Java · Swing</p>
                         <h3>Snake</h3>
                         <p>Umsetzung des Spieleklassikers Snake mit grafischer Oberfläche, Tastatursteuerung und automatischer Bewegung.<br>Enthält Punktewertung, Kollisionsprüfung und eine Neustartfunktion.</p>
-                        <a href="images/snake.png" class="project-link">Screenshot ansehen</a>
+                        <a href="images/snake.png" class="project-link screenshot-link">Screenshot ansehen</a>
                     </article>
 
                     <article class="project-card">
@@ -111,8 +111,8 @@
                         <h3>Ashes of Tomorrow</h3>
                         <p>Konsolenbasiertes Text-Adventure mit verschiedenen Schauplätzen, verzweigten Entscheidungswegen sowie einem Status- und Inventarsystem.<br>Entscheidungen beeinflussen den weiteren Spielverlauf.</p>
                         <div class="project-links">
-                            <a href="images/textVenture.png" class="project-link">Screenshot 1</a>
-                            <a href="images/textVenture2.png" class="project-link">Screenshot 2</a>
+                            <a href="images/textVenture.png" class="project-link screenshot-link">Screenshot 1</a>
+                            <a href="images/textVenture2.png" class="project-link screenshot-link">Screenshot 2</a>
                         </div>
                     </article>
 
@@ -120,7 +120,7 @@
                         <p class="project-type">Python · Tkinter</p>
                         <h3>Wordle</h3>
                         <p>Deutschsprachige Variante des Wortsrätselspiels Wordle mit grafischer Oberfläche und eigener Bildschirmtastatur.<br>Enthält Wortvalidierung, farbiges Feedback zu den eingegebenen Buchstaben und eine Neustartfunktion.</p>
-                        <a href="images/wordle.png" class="project-link">Screenshot ansehen</a>
+                        <a href="images/wordle.png" class="project-link screenshot-link">Screenshot ansehen</a>
                     </article>
 
                     <article class="project-card placeholder-card">
@@ -150,6 +150,40 @@
         <footer>
             <p>© 2026 Claudia Spelters</p>
         </footer>
+        <div class="lightbox" id="lightbox">
+            <div class="lightbox-content">
+                <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Screenshot schließen">&times;</button>
+                <img id="lightbox-image" src="" alt="Projekt-Screenshot">
+            </div>
+        </div>
+
+        <script>
+            const lightbox = document.getElementById("lightbox");
+            const lightboxImage = document.getElementById("lightbox-image");
+            const closeButton = document.getElementById("lightbox-close");
+
+            document.querySelectorAll(".screenshot-link").forEach(link => {
+                link.addEventListener("click", event => {
+                    event.preventDefault();
+
+                    lightboxImage.src = link.href;
+                    lightbox.classList.add("active");
+                });
+            });
+            closeButton.addEventListener("click", () => {
+                lightbox.classList.remove("active");
+            });
+            lightbox.addEventListener("click", event => {
+                if (event.target === lightbox) {
+                    lightbox.classList.remove("active");
+                }
+            });
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape") {
+                    lightbox.classList.remove("active");
+                }
+            });
+        </script>
     </body>
 </html>
 
