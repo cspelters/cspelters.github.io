@@ -231,6 +231,15 @@ h2 {
     resize: vertical;
     min-height: 150px;}
 
+.form-status {
+    margin-top: 18px;}
+
+.form-status.success {
+    color: #58a6ff;}
+
+.form-status.error {
+    color: #f85149;}
+
 .contact-form button {
     border: none;
     cursor: pointer;

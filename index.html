@@ -147,7 +147,7 @@
             <section id="contact">
                 <h2>Kontakt</h2>
                 <p>Du möchtest dich mit mir austauschen oder hast Fragen zu meinen Projekten?<br>Schreib' mir gerne eine Nachricht.</p>
-                <form class="contact-form" action="https://form.taxi/s/dyztynfz" method="POST">
+                <form id="contact-form" class="contact-form" action="https://form.taxi/s/dyztynfz" method="POST">
                     <div class="form-group">
                         <label for="name">Name</label>
                         <input type="text" id="name" name="name" required>
@@ -161,6 +161,7 @@
                         <textarea id="message" name="message" rows="6" required></textarea>
                     </div>
                     <button type="submit" class="button primary">Nachricht senden</button>
+                    <p id="form-status" class="form-status"></p>
                 </form>
                 <div class="contact-links">
                     <p>Du findest mich außerdem auf:</p>
@@ -183,6 +184,7 @@
         </div>
 
         <script>
+            // Lightbox
             const lightbox = document.getElementById("lightbox");
             const lightboxImage = document.getElementById("lightbox-image");
             const closeButton = document.getElementById("lightbox-close");
@@ -206,6 +208,37 @@
             document.addEventListener("keydown", event => {
                 if (event.key === "Escape") {
                     lightbox.classList.remove("active");
+                }
+            });
+
+            //Kontaktformular
+            const contactForm = document.getElementById("contact-form");
+            const formStatus = document.getElementById("form-status");
+
+            contactForm.addEventListener("submit", async (event) => {
+                event.preventDefault();
+
+                const formData = new FormData(contactForm);
+
+                try {
+                    const response = await fetch(contactForm.action, {
+                        method: "POST", body: formData, headers: {
+                            "Accept": "application/json"
+                        }
+                    });
+                    const result = await response.json();
+                    if (response.ok && result.success) {
+                        formStatus.textContent = "✓ Danke für deine Nachricht! Sie wurde erfolgreich versendet.";
+                        formStatus.className = "form-status success";
+
+                        contactForm.reset();
+                    } else {
+                        formStatus.textContent = "Beim Senden ist etwas schief gelaufen. Bitte versuche es erneut.";
+                        formStatus.className = "form-status error";
+                    }
+                } catch {
+                    formStatus.textContent = "Beim Senden ist etwas schief gelaufen. Bitte versuche es erneut.";
+                    formStatus.className = "form-status error";
                 }
             });
         </script>
