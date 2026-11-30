@@ -191,6 +191,66 @@ h2 {
 .project-links .project-link {
     margin-top: 0;}
 
+.project-footer{
+    margin-top: 20px;}   
+    
+.project-footer a {
+    margin-top: 15px;}
+
+/* Kontakt */
+.contact-form {
+    max-width: 700px;
+    margin-top: 30px;}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;}
+
+.form-group label {
+    font-weight: bold;
+    color: #c9d1d9;}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: #161b22;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    font: inherit;}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #58a6ff;}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 150px;}
+
+.contact-form button {
+    border: none;
+    cursor: pointer;
+    font: inherit;}
+
+.contact-links {
+    margin-top: 40px;}
+
+.contact-links p {
+    color: #8b949e;
+    margin-bottom: 10px;}
+
+.contact-links a {
+    color: #58a6ff;
+    text-decoration: none;
+    margin-right: 20px;}
+
+.contact-links a:hover {
+    text-decoration: underline;}
+
 /* Screenshot-Lightbox */
 .lightbox {
     display: none;
@@ -288,3 +348,4 @@ footer {
 
     .lightbox img {
         max-height: 85vh;}
+    }
