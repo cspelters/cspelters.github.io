@@ -18,15 +18,21 @@ main {
     margin: 0 auto;
     padding: 0 24px;}
 
+a {
+    color: #58a6ff;
+    text-decoration: none;}
+
+a:hover {
+    color: #79b8ff;
+    text-decoration: underline;}
+
 /* Navigation */
 nav {
     border-bottom: 1px solid #21262d;
     position: sticky;
     top: 0;
     z-index: 100;
-    background: #0d1117;
-    border-bottom: 1px solid #21262d;
-}
+    background: #0d1117;}
 
 .nav-container {
     max-width: 1100px;
@@ -81,8 +87,21 @@ h1 {
     padding: 12px 20px;
     border-radius: 8px;
     text-decoration: none;
+    font-family: inherit;
+    font-size: 1rem;
     font-weight: bold;
+    line-height: 1.6;
+    cursor: pointer;
     transition: 0.2s;}
+
+.button:hover {
+    text-decoration: none;
+}
+
+.button.primary:hover {
+    color: #0d1117;
+    background: #79b8ff;
+}
 
 .primary {
     background: #58a6ff;
@@ -93,7 +112,7 @@ h1 {
 
 .secondary {
     color: #e6edf3;
-    border: 1px solid #30363d}
+    border: 1px solid #30363d;}
 
 .secondary:hover {
     border-color: #58a6ff;}
@@ -249,9 +268,7 @@ h2 {
     color: #f85149;}
 
 .contact-form button {
-    border: none;
-    cursor: pointer;
-    font: inherit;}
+    border: none;}
 
 .contact-links {
     margin-top: 40px;}
@@ -277,14 +294,6 @@ h2 {
     max-width: 700px;
     color: #c9d1d9;
     font-size: 0.9rem;}
-
-.privacy-check a {
-    color: #58a6ff;
-    text-decoration: none;}
-
-.privacy-check a:hover {
-    color: #79b8ff;
-    text-decoration: underline;}
 
 .privacy-check input {
     width: 18px;
@@ -314,9 +323,6 @@ h2 {
 .privacy-page p {
     color: #c9d1d9;
     line-height: 1.8;}
-
-.privacy-page a {
-    color: #58a6ff;}
 
 .back-link {
     display: inline-block;
